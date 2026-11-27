@@ -82,6 +82,7 @@ def parse_reply(text: str, use_cache: bool = True) -> ExtractedQuote:
     client = genai.Client(
         api_key=api_key,
         http_options=types.HttpOptions(
+            api_version=os.getenv("GEMINI_API_VERSION", "v1beta"),
             timeout=60_000,
             retry_options=types.HttpRetryOptions(attempts=2, initial_delay=1.0, max_delay=4.0),
         ),
@@ -99,6 +100,10 @@ def parse_reply(text: str, use_cache: bool = True) -> ExtractedQuote:
             resp = client.models.generate_content(model=model, contents=contents, config=config)
             break
         except errors.ServerError as e:  # 5xx, e.g. model overloaded: try the next model
+            last_err = e
+        except errors.ClientError as e:  # model name not available on this API: try the next one
+            if getattr(e, "code", None) != 404:
+                raise
             last_err = e
     else:
         raise RuntimeError(f"All Gemini models failed: {last_err}")
