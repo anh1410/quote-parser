@@ -1,0 +1,42 @@
+{
+  "supplier_name": "SZ ChipSource Co., Ltd.",
+  "quote_date": "2026-11-23",
+  "currency": "USD",
+  "validity_date": "2026-11-30",
+  "validity_text": "7 days",
+  "lines": [
+    {
+      "part_number": "STM32F103C8T6",
+      "manufacturer": "ST",
+      "description": "LQFP-48, date code 2025+",
+      "price_breaks": [
+        {
+          "min_qty": 100,
+          "price": 1.85,
+          "per_qty": 1
+        },
+        {
+          "min_qty": 500,
+          "price": 1.62,
+          "per_qty": 1
+        },
+        {
+          "min_qty": 1000,
+          "price": 1.48,
+          "per_qty": 1
+        }
+      ],
+      "moq": 100,
+      "lead_time_min_days": 14,
+      "lead_time_max_days": 21,
+      "lead_time_text": "2-3 weeks after payment",
+      "stock_qty": null,
+      "conditions": [
+        "EXW Shenzhen",
+        "100% T/T in advance"
+      ]
+    }
+  ],
+  "superseded_offer_ignored": false,
+  "notes": null
+}

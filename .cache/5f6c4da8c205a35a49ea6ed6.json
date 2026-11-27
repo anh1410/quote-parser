@@ -1,0 +1,41 @@
+{
+  "supplier_name": "Arrowline Distribution Pte. Ltd.",
+  "quote_date": "2026-11-23",
+  "currency": "USD",
+  "validity_date": "2026-12-31",
+  "validity_text": "31 Dec 2026",
+  "lines": [
+    {
+      "part_number": "ESP32-WROOM-32E-N4",
+      "manufacturer": "Espressif",
+      "description": "Wi-Fi/BT module, 4MB flash",
+      "price_breaks": [
+        {
+          "min_qty": 1,
+          "price": 3.4,
+          "per_qty": 1
+        },
+        {
+          "min_qty": 100,
+          "price": 3.1,
+          "per_qty": 1
+        },
+        {
+          "min_qty": 500,
+          "price": 2.95,
+          "per_qty": 1
+        }
+      ],
+      "moq": null,
+      "lead_time_min_days": 28,
+      "lead_time_max_days": 28,
+      "lead_time_text": "4 weeks",
+      "stock_qty": null,
+      "conditions": [
+        "Incoterms: DDP Bengaluru (duties and freight included)"
+      ]
+    }
+  ],
+  "superseded_offer_ignored": false,
+  "notes": null
+}

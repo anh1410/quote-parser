@@ -1,0 +1,10 @@
+{
+  "buyer": "Acme Robotics",
+  "currency": "INR",
+  "need_within_days": 21,
+  "items": [
+    {"part_number": "STM32F103C8T6", "qty": 500, "need_within_days": 21},
+    {"part_number": "ESP32-WROOM-32E", "qty": 200, "need_within_days": 14},
+    {"part_number": "RC0805FR-0710KL", "qty": 5000, "need_within_days": 14}
+  ]
+}

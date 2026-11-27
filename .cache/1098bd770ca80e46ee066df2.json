@@ -1,0 +1,50 @@
+{
+  "supplier_name": "Golden Bridge Components (HK)",
+  "quote_date": "2026-11-25",
+  "currency": "USD",
+  "validity_date": "2026-11-28",
+  "validity_text": "Offer valid 3 days.",
+  "lines": [
+    {
+      "part_number": "STM32F103C8T6",
+      "manufacturer": "ST",
+      "description": "Date Code: 23+",
+      "price_breaks": [
+        {
+          "min_qty": 1,
+          "price": 1.55,
+          "per_qty": 1
+        }
+      ],
+      "moq": null,
+      "lead_time_min_days": 3,
+      "lead_time_max_days": 3,
+      "lead_time_text": "Stock, ships in 3 days",
+      "stock_qty": 2400,
+      "conditions": [
+        "No manufacturer warranty",
+        "30-day replacement only"
+      ]
+    },
+    {
+      "part_number": "ESP32-WROOM-32E",
+      "manufacturer": "Espressif",
+      "description": "Date Code: 24+",
+      "price_breaks": [
+        {
+          "min_qty": 1,
+          "price": 3.05,
+          "per_qty": 1
+        }
+      ],
+      "moq": null,
+      "lead_time_min_days": 3,
+      "lead_time_max_days": 3,
+      "lead_time_text": "Stock, ships in 3 days",
+      "stock_qty": 900,
+      "conditions": []
+    }
+  ],
+  "superseded_offer_ignored": false,
+  "notes": null
+}

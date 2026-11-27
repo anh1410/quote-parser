@@ -1,0 +1,29 @@
+{
+  "supplier_name": "ReelCo Components",
+  "quote_date": "2026-11-26",
+  "currency": "USD",
+  "validity_date": "2026-12-03",
+  "validity_text": "Valid 7 days",
+  "lines": [
+    {
+      "part_number": "RC0805FR-0710KL",
+      "manufacturer": null,
+      "description": null,
+      "price_breaks": [
+        {
+          "min_qty": 1,
+          "price": 5.1,
+          "per_qty": 5000
+        }
+      ],
+      "moq": null,
+      "lead_time_min_days": 21,
+      "lead_time_max_days": 21,
+      "lead_time_text": "3 weeks",
+      "stock_qty": null,
+      "conditions": []
+    }
+  ],
+  "superseded_offer_ignored": true,
+  "notes": "The offer from Nov 20 was superseded by the updated offer on Nov 26."
+}

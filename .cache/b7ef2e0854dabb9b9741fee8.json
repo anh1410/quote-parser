@@ -1,0 +1,31 @@
+{
+  "supplier_name": "PassiveHub",
+  "quote_date": "2026-11-24",
+  "currency": "INR",
+  "validity_date": "2026-11-30",
+  "validity_text": "this month only",
+  "lines": [
+    {
+      "part_number": "RC0805FR-0710KL",
+      "manufacturer": "Yageo",
+      "description": "10k, 1%, 0805",
+      "price_breaks": [
+        {
+          "min_qty": 5000,
+          "price": 380.0,
+          "per_qty": 5000
+        }
+      ],
+      "moq": 5000,
+      "lead_time_min_days": 0,
+      "lead_time_max_days": 0,
+      "lead_time_text": "In stock, dispatch same day",
+      "stock_qty": null,
+      "conditions": [
+        "full reel only"
+      ]
+    }
+  ],
+  "superseded_offer_ignored": false,
+  "notes": null
+}

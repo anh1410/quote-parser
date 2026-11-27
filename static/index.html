@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quote Parser</title>
+<style>
+  :root { --ink:#111; --muted:#6b6b6b; --line:#e3e3e3; --soft:#f6f6f4; --bad:#9b1c1c; --warn:#8a5a00; --good:#1f5f3a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#fff; color:var(--ink); font:15px/1.55 "Segoe UI", -apple-system, Arial, sans-serif; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 40px 24px 80px; }
+  .eyebrow { font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--muted); margin:0 0 8px; }
+  h1 { font-family: Georgia, serif; font-weight:400; font-size:40px; margin:0 0 6px; letter-spacing:-.5px; }
+  .lede { color:#444; max-width:640px; margin:0 0 28px; }
+  h2 { font-family: Georgia, serif; font-weight:400; font-size:22px; margin:34px 0 12px; padding-top:14px; border-top:1px solid var(--ink); }
+  h2 small { font-family:"Segoe UI",Arial,sans-serif; font-size:11px; letter-spacing:2px; color:var(--muted); margin-right:10px; }
+  .k { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); font-weight:600; }
+  table { width:100%; border-collapse:collapse; }
+  th { text-align:left; font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); font-weight:600; border-bottom:1px solid var(--ink); padding:8px 8px; }
+  td { padding:8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  input, textarea { font:inherit; color:inherit; border:1px solid #cfcfcf; padding:7px 9px; width:100%; background:#fff; }
+  textarea { font-family: ui-monospace, Consolas, monospace; font-size:12.5px; min-height:120px; resize:vertical; }
+  input:focus, textarea:focus { outline:none; border-color:var(--ink); }
+  button { font:inherit; cursor:pointer; border:1px solid var(--ink); background:#fff; color:var(--ink); padding:8px 16px; }
+  button.primary { background:var(--ink); color:#fff; padding:11px 26px; letter-spacing:1px; text-transform:uppercase; font-size:13px; }
+  button.link { border:none; padding:0; text-decoration:underline; color:var(--muted); background:none; }
+  button:disabled { opacity:.5; cursor:wait; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .replies { display:grid; grid-template-columns: repeat(auto-fill, minmax(320px,1fr)); gap:14px; margin-top:12px; }
+  .reply { border:1px solid var(--line); padding:10px; }
+  .reply header { display:flex; justify-content:space-between; gap:8px; margin-bottom:6px; }
+  .reply header input { border:none; padding:0; font-weight:600; }
+  .part { margin-top:26px; }
+  .part h3 { font-family: Georgia, serif; font-weight:400; font-size:20px; margin:0 0 4px; }
+  .rec { background:var(--soft); padding:12px 14px; margin:8px 0 10px; border-left:2px solid var(--ink); }
+  tr.unusable td { color:#9a9a9a; }
+  tr.best td { font-weight:600; }
+  .flag { display:inline-block; font-size:12px; padding:1px 7px; margin:2px 4px 2px 0; border:1px solid currentColor; }
+  .flag.bad { color:var(--bad); } .flag.warn { color:var(--warn); } .flag.info { color:var(--muted); }
+  .num { text-align:right; white-space:nowrap; }
+  details { margin-top:10px; border-top:1px solid var(--line); padding-top:8px; }
+  pre { background:var(--soft); padding:10px; overflow:auto; font-size:12px; }
+  .status { color:var(--muted); margin-left:12px; }
+  .err { color:var(--bad); }
+  footer { margin-top:60px; color:var(--muted); font-size:13px; border-top:1px solid var(--line); padding-top:12px; }
+  @media (max-width: 700px) { h1 { font-size:30px; } .wrap { padding:24px 16px 60px; } table { font-size:13px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">Procurement · supplier replies</p>
+  <h1>Quote Parser</h1>
+  <p class="lede">Paste the replies suppliers send back: emails, RE: RE: threads, PDF quotations, Excel stock sheets. Get one clean, comparable quote per part, priced for the quantity you actually need, with the catches flagged.</p>
+
+  <h2><small>01</small>What you asked for</h2>
+  <table id="rfq">
+    <thead><tr><th style="width:44%">Part number</th><th style="width:18%">Qty needed</th><th style="width:22%">Need within (days)</th><th></th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <div class="row" style="margin-top:8px"><button class="link" id="addPart">+ add part</button><span class="k" style="margin-left:auto">Prices compared in INR</span></div>
+
+  <h2><small>02</small>What suppliers sent back</h2>
+  <div class="row">
+    <button id="loadSamples">Load 10 sample replies</button>
+    <button id="addReply">+ Paste a reply</button>
+    <label><button type="button" onclick="document.getElementById('files').click()">Upload files</button>
+      <input id="files" type="file" multiple accept=".txt,.eml,.pdf,.xlsx,.csv" style="display:none"></label>
+    <span class="k">.txt · .pdf · .xlsx · .csv</span>
+  </div>
+  <div class="replies" id="replies"></div>
+
+  <div class="row" style="margin-top:22px">
+    <button class="primary" id="run">Parse &amp; compare</button><span class="status" id="status"></span>
+  </div>
+
+  <div id="results"></div>
+
+  <footer>Built by Anagha Katla as a demo for Waybill. FastAPI + Gemini structured output for extraction; pricing, flags and ranking are plain Python. Sample suppliers are made up. FX rates are illustrative (1 USD = ₹84).</footer>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let demoToday = null;
+
+function addPartRow(p = {part_number:"", qty:"", need_within_days:""}) {
+  const tr = document.createElement("tr");
+  tr.innerHTML = `<td><input class="pn" value="${esc(p.part_number)}" placeholder="e.g. STM32F103C8T6"></td>
+    <td><input class="qty" type="number" min="1" value="${esc(p.qty)}"></td>
+    <td><input class="need" type="number" min="0" value="${esc(p.need_within_days)}"></td>
+    <td><button class="link">remove</button></td>`;
+  tr.querySelector("button").onclick = () => tr.remove();
+  $("#rfq tbody").appendChild(tr);
+}
+
+function addReply(name = "", text = "") {
+  const div = document.createElement("div");
+  div.className = "reply";
+  div.innerHTML = `<header><input class="name" value="${esc(name || "Supplier reply " + ($("#replies").children.length + 1))}">
+    <button class="link">remove</button></header><textarea class="text" placeholder="Paste the supplier's email or quote here">${esc(text)}</textarea>`;
+  div.querySelector("button").onclick = () => div.remove();
+  $("#replies").appendChild(div);
+}
+
+$("#addPart").onclick = () => addPartRow();
+$("#addReply").onclick = () => addReply();
+
+$("#loadSamples").onclick = async () => {
+  const r = await fetch("/api/samples").then(r => r.json());
+  $("#rfq tbody").innerHTML = ""; $("#replies").innerHTML = "";
+  r.rfq.items.forEach(addPartRow);
+  r.replies.forEach(x => addReply(x.name, x.text));
+  demoToday = r.today;
+  $("#status").textContent = `Loaded ${r.replies.length} replies. Dates are judged as of ${r.today}.`;
+};
+
+$("#files").onchange = async (e) => {
+  for (const f of e.target.files) {
+    const fd = new FormData(); fd.append("file", f);
+    const res = await fetch("/api/extract", {method:"POST", body:fd});
+    const j = await res.json();
+    if (res.ok) addReply(j.name, j.text); else alert(j.detail || "Could not read file");
+  }
+  e.target.value = "";
+};
+
+function money(v, cur) {
+  if (v === null || v === undefined) return "–";
+  const sym = cur === "INR" ? "₹" : (cur ? cur + " " : "");
+  const digits = v >= 100 ? 0 : (v >= 1 ? 2 : 4);
+  return sym + v.toLocaleString("en-IN", {minimumFractionDigits: digits, maximumFractionDigits: digits});
+}
+
+$("#run").onclick = async () => {
+  const items = [...document.querySelectorAll("#rfq tbody tr")].map(tr => ({
+    part_number: tr.querySelector(".pn").value.trim(),
+    qty: parseInt(tr.querySelector(".qty").value, 10),
+    need_within_days: tr.querySelector(".need").value ? parseInt(tr.querySelector(".need").value, 10) : null,
+  })).filter(i => i.part_number && i.qty > 0);
+  const replies = [...document.querySelectorAll(".reply")].map(d => ({
+    name: d.querySelector(".name").value, text: d.querySelector(".text").value})).filter(r => r.text.trim());
+  if (!items.length || !replies.length) { $("#status").textContent = "Add at least one part and one reply."; return; }
+
+  $("#run").disabled = true; $("#status").textContent = `Reading ${replies.length} replies…`;
+  try {
+    const res = await fetch("/api/compare", {method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({rfq:{currency:"INR", items}, replies, today: demoToday})});
+    const j = await res.json();
+    if (!res.ok) throw new Error(j.detail || res.statusText);
+    render(j);
+    const errs = j.parsed.filter(p => p.error).length;
+    $("#status").textContent = errs ? `${errs} reply(s) could not be read.` : "Done.";
+  } catch (e) {
+    $("#status").innerHTML = `<span class="err">${esc(e.message)}</span>`;
+  } finally { $("#run").disabled = false; }
+};
+
+function render(j) {
+  let html = `<h2><small>03</small>Best option per part</h2>`;
+  for (const p of j.parts) {
+    html += `<div class="part"><h3>${esc(p.part_number)}</h3>
+      <div class="k">${p.qty.toLocaleString()} pcs${p.need_within_days != null ? " · needed within " + p.need_within_days + " days" : ""}</div>
+      <div class="rec">${esc(p.recommendation)}</div>`;
+    if (p.offers.length) {
+      html += `<table><thead><tr><th>#</th><th>Supplier</th><th class="num">Order qty</th><th class="num">Quoted / pc</th>
+        <th class="num">₹ / pc</th><th class="num">Total ₹</th><th class="num">Lead</th><th>Valid till</th><th>Flags</th></tr></thead><tbody>`;
+      for (const o of p.offers) {
+        const cls = !o.usable ? "unusable" : (o.rank === 1 ? "best" : "");
+        html += `<tr class="${cls}"><td>${o.rank ?? "–"}</td>
+          <td>${esc(o.supplier_name || o.source)}<div class="k" style="letter-spacing:0;text-transform:none;font-weight:400">${esc(o.part_number_quoted)} · ${esc(o.source)}</div></td>
+          <td class="num">${o.order_qty ? o.order_qty.toLocaleString() : "–"}</td>
+          <td class="num">${money(o.unit_price, o.currency)}</td>
+          <td class="num">${money(o.unit_price_target, "INR")}</td>
+          <td class="num">${money(o.total_target, "INR")}</td>
+          <td class="num">${o.lead_time_days != null ? o.lead_time_days + " d" : "–"}</td>
+          <td>${esc(o.validity_date || "–")}</td>
+          <td>${o.flags.map(f => `<span class="flag ${f.level}" title="${esc(f.code)}">${esc(f.message)}</span>`).join("")}
+            ${o.followup ? `<div><button class="link" onclick="toggleReply(this)">draft reply →</button></div>` : ""}</td></tr>`;
+        if (o.followup) {
+          html += `<tr class="replyrow" hidden><td></td><td colspan="8">
+            <div class="k" style="margin-bottom:4px">Reply to ${esc(o.supplier_name || o.source)}</div>
+            <textarea class="followup" style="min-height:150px">${esc(o.followup)}</textarea>
+            <div class="row" style="margin-top:6px"><button onclick="copyReply(this)">Copy</button></div></td></tr>`;
+        }
+      }
+      html += `</tbody></table>`;
+    }
+    html += `</div>`;
+  }
+  html += `<details><summary class="k">What the model extracted from each reply</summary>`;
+  for (const r of j.parsed) {
+    html += `<p><b>${esc(r.name)}</b></p>` + (r.error ? `<p class="err">${esc(r.error)}</p>` : `<pre>${esc(JSON.stringify(r.quote, null, 2))}</pre>`);
+  }
+  html += `</details>`;
+  $("#results").innerHTML = html;
+  $("#results").scrollIntoView({behavior:"smooth"});
+}
+
+function toggleReply(btn) {
+  const row = btn.closest("tr").nextElementSibling;
+  row.hidden = !row.hidden;
+  btn.textContent = row.hidden ? "draft reply →" : "hide reply";
+}
+async function copyReply(btn) {
+  const ta = btn.closest("td").querySelector("textarea");
+  try { await navigator.clipboard.writeText(ta.value); } catch { ta.select(); document.execCommand("copy"); }
+  btn.textContent = "Copied"; setTimeout(() => btn.textContent = "Copy", 1500);
+}
+
+addPartRow({part_number:"STM32F103C8T6", qty:500, need_within_days:21});
+addReply();
+</script>
+</body>
+</html>
