@@ -1,0 +1,20 @@
+From: Kevin Lau <kevin@szchipsource.example>
+Date: Mon, 23 Nov 2026 10:12 +0800
+Subject: RE: RFQ - STM32F103C8T6 x 500
+
+Dear buyer,
+
+Thanks for your inquiry. Please find our best offer below.
+
+Part: STM32F103C8T6 (ST, LQFP-48), date code 2025+
+100-499 pcs: USD 1.85
+500-999 pcs: USD 1.62
+1000+ pcs:   USD 1.48
+
+MOQ 100 pcs. Lead time 2-3 weeks after payment.
+Terms: EXW Shenzhen, 100% T/T in advance.
+Offer valid 7 days.
+
+Best regards,
+Kevin Lau
+SZ ChipSource Co., Ltd.

@@ -1,0 +1,42 @@
+{
+  "supplier_name": "Electrocomp India Pvt. Ltd.",
+  "quote_date": "2026-11-24",
+  "currency": "INR",
+  "validity_date": "2026-12-09",
+  "validity_text": "15 days from the date of this quotation",
+  "lines": [
+    {
+      "part_number": "STM32F103C8T6",
+      "manufacturer": "ST",
+      "description": null,
+      "price_breaks": [
+        {
+          "min_qty": 250,
+          "price": 172.0,
+          "per_qty": 1
+        },
+        {
+          "min_qty": 500,
+          "price": 168.0,
+          "per_qty": 1
+        },
+        {
+          "min_qty": 1000,
+          "price": 155.0,
+          "per_qty": 1
+        }
+      ],
+      "moq": 250,
+      "lead_time_min_days": 28,
+      "lead_time_max_days": 35,
+      "lead_time_text": "4-5 weeks from date of PO",
+      "stock_qty": null,
+      "conditions": [
+        "Prices are exclusive of GST @ 18%",
+        "Payment: 50% advance, balance before dispatch"
+      ]
+    }
+  ],
+  "superseded_offer_ignored": false,
+  "notes": null
+}

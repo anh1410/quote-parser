@@ -1,0 +1,36 @@
+{
+  "supplier_name": "Hongda Tech",
+  "quote_date": "2026-11-25",
+  "currency": "USD",
+  "validity_date": "2026-11-27",
+  "validity_text": "confirm by friday",
+  "lines": [
+    {
+      "part_number": "ESP32-WROOM-32E",
+      "manufacturer": null,
+      "description": null,
+      "price_breaks": [
+        {
+          "min_qty": 200,
+          "price": 2.9,
+          "per_qty": 1
+        },
+        {
+          "min_qty": 1000,
+          "price": 2.75,
+          "per_qty": 1
+        }
+      ],
+      "moq": 200,
+      "lead_time_min_days": 7,
+      "lead_time_max_days": 7,
+      "lead_time_text": "1 wk",
+      "stock_qty": 3000,
+      "conditions": [
+        "price may change after"
+      ]
+    }
+  ],
+  "superseded_offer_ignored": false,
+  "notes": null
+}

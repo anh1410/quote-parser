@@ -1,0 +1,16 @@
+{
+  "_note": "Hand-labelled correct answers for each sample. unit_price is per piece at the quantity you would actually have to order (max of requested qty and MOQ), in the quote's own currency. lead_time_days is the upper end of any range. null means the supplier did not say.",
+  "samples": [
+    {"file": "01_szchipsource_email.txt", "part_number": "STM32F103C8T6", "currency": "USD", "moq": 100, "lead_time_days": 21, "validity_date": "2026-11-30", "unit_price": 1.62},
+    {"file": "02_hkmega_revised_thread.txt", "part_number": "STM32F103C8T6", "currency": "USD", "moq": 1000, "lead_time_days": 10, "validity_date": "2026-12-04", "unit_price": 1.39},
+    {"file": "03_electrocomp_quote.pdf", "part_number": "STM32F103C8T6", "currency": "INR", "moq": 250, "lead_time_days": 35, "validity_date": "2026-12-09", "unit_price": 168.0},
+    {"file": "04_goldenbridge_stock.xlsx", "part_number": "STM32F103C8T6", "currency": "USD", "moq": null, "lead_time_days": 3, "validity_date": "2026-11-28", "unit_price": 1.55},
+    {"file": "04_goldenbridge_stock.xlsx", "part_number": "ESP32-WROOM-32E", "currency": "USD", "moq": null, "lead_time_days": 3, "validity_date": "2026-11-28", "unit_price": 3.05},
+    {"file": "05_hongda_casual.txt", "part_number": "ESP32-WROOM-32E", "currency": "USD", "moq": 200, "lead_time_days": 7, "validity_date": "2026-11-27", "unit_price": 2.90},
+    {"file": "06_namitronics_inr.txt", "part_number": "ESP32-WROOM-32E", "currency": "INR", "moq": 250, "lead_time_days": 3, "validity_date": "2026-12-11", "unit_price": 265.0},
+    {"file": "07_arrowline_quote.pdf", "part_number": "ESP32-WROOM-32E", "currency": "USD", "moq": 1, "lead_time_days": 28, "validity_date": "2026-12-31", "unit_price": 3.10},
+    {"file": "08_passivehub_reel.txt", "part_number": "RC0805FR-0710KL", "currency": "INR", "moq": 5000, "lead_time_days": 0, "validity_date": "2026-11-30", "unit_price": 0.076},
+    {"file": "09_circuitmart_no_price.txt", "part_number": "RC0805FR-0710KL", "currency": null, "moq": null, "lead_time_days": 7, "validity_date": null, "unit_price": null},
+    {"file": "10_reelco_forwarded.txt", "part_number": "RC0805FR-0710KL", "currency": "USD", "moq": 5000, "lead_time_days": 21, "validity_date": "2026-12-03", "unit_price": 0.00102}
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "supplier_name": "Namitronics",
+  "quote_date": "2026-11-26",
+  "currency": "INR",
+  "validity_date": "2026-12-11",
+  "validity_text": "Quote valid for 15 days.",
+  "lines": [
+    {
+      "part_number": "ESP32-WROOM-32E (N4)",
+      "manufacturer": "Espressif",
+      "description": null,
+      "price_breaks": [
+        {
+          "min_qty": 1,
+          "price": 265.0,
+          "per_qty": 1
+        }
+      ],
+      "moq": 250,
+      "lead_time_min_days": 3,
+      "lead_time_max_days": 3,
+      "lead_time_text": "3 working days from PO",
+      "stock_qty": null,
+      "conditions": [
+        "GST extra",
+        "full tray only"
+      ]
+    }
+  ],
+  "superseded_offer_ignored": false,
+  "notes": null
+}
