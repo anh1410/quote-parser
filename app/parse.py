@@ -101,11 +101,16 @@ def parse_reply(text: str, use_cache: bool = True) -> ExtractedQuote:
             break
         except errors.ServerError as e:  # 5xx, e.g. model overloaded: try the next model
             last_err = e
-        except errors.ClientError as e:  # model name not available on this API: try the next one
-            if getattr(e, "code", None) != 404:
+        except errors.ClientError as e:
+            # 404: model name not on this API. 429: this model's quota is used up.
+            # Either way the next model may still work.
+            if getattr(e, "code", None) not in (404, 429):
                 raise
             last_err = e
     else:
+        if getattr(last_err, "code", None) == 429:
+            raise RuntimeError("The free Gemini quota for today is used up. The 10 sample replies still work; "
+                               "new replies will parse again once the quota resets.")
         raise RuntimeError(f"All Gemini models failed: {last_err}")
 
     if isinstance(resp.parsed, ExtractedQuote):
