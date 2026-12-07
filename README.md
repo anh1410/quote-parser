@@ -1,14 +1,20 @@
 # Quote Parser
 
-Supplier replies are messy: a one-line email ("can only do a bigger MOQ. Regards, S."), a RE: RE: RE: thread where the latest offer overrides the old one, a PDF quotation, an Excel stock sheet. Someone has to read each one and type it into a comparison.
+A tool I built that turns messy supplier replies into one clean, comparable quote per supplier, and tells you who to go with.
 
-Quote Parser takes those replies and gives you, per part:
+**Live:** https://quote-parser-bpam.onrender.com
 
-- **one clean, comparable quote per supplier**: price breaks, MOQ, lead time, validity, conditions
-- **the real cost for the quantity you need**: per-piece price at the tier you'd actually hit, MOQ forced up where needed, pack prices ("Rs 380 per reel of 5000") turned into per-piece, all converted to INR
-- **the catches, flagged**: MOQ above what you need, too slow for your deadline, expiring today, tax extra, no warranty, no price at all
-- **a recommendation**: who to go with, how much more the next best costs, and what to watch out for
-- **a drafted reply to every supplier**: confirm and ask for a PI from the winner, ask the others to match, drop the MOQ, speed up, or share a price
+## Why I built it
+
+Supplier replies come in every shape: a one-line email, a RE: RE: RE: thread where the latest offer replaces the old one, a PDF quotation, an Excel stock sheet. Someone has to read each one and type it into a comparison by hand. I wanted to see how much of that could be done reliably, with an LLM only where it is really needed.
+
+## What it does
+
+- Reads emails, threads, PDFs and XLSX files and pulls out price breaks, MOQ, lead time, validity and conditions.
+- Works out the real per-piece cost for the quantity you need: the right price tier, MOQ raised where needed, pack prices ("Rs 380 per reel of 5000") turned into per-piece, all in INR.
+- Flags the catches: MOQ above what you need, too slow for your deadline, expiring today, tax extra, no warranty, no price at all.
+- Recommends a supplier and shows how much more the next best one costs.
+- Drafts a reply to every supplier: ask the winner for a PI, and ask the others to match, lower the MOQ, deliver faster or share a price.
 
 ## How it works
 
@@ -19,19 +25,19 @@ reply (email / thread / PDF / XLSX)
            └─ compare.py   plain Python: per-piece price, FX, flags, ranking, follow-up drafts
 ```
 
-The LLM only does what needs language understanding: reading the reply, picking the latest offer in a thread, and resolving "valid till friday" against the quote date. Everything that has to be exactly right (tier selection, pack-size maths, currency conversion, flags, ranking) is deterministic code with unit tests. If Gemini's main model is overloaded, it falls back to Flash-Lite. Parses are cached by a hash of the input text.
+Gemini only does the parts that need language understanding: reading the reply, picking the latest offer in a thread, and working out dates like "valid till friday". Everything that has to be exactly right (tier choice, pack maths, currency conversion, flags, ranking) is plain Python with unit tests. If the main Gemini model is overloaded, it falls back to Flash-Lite. Parses are cached by a hash of the input text.
 
 ## Accuracy
 
-`samples/` has 10 made-up supplier replies covering the usual mess: casual emails, a revised RE: thread, a forwarded thread with a superseded price, two PDF quotations, an Excel stock sheet with two parts, INR and USD, per-reel pricing, and a reply with no price at all. `samples/answers.json` has hand-labelled correct answers.
+`samples/` has 10 made-up supplier replies covering the usual mess, and `samples/answers.json` has the correct answers, labelled by hand. Run `python -m evals.run_eval` to check.
 
-```
-python -m evals.run_eval
-```
+Latest run: 64/66 fields correct (97%) across 11 (reply, part) pairs. Both misses are an MOQ that is only implied, not stated. Details are in [evals/RESULTS.md](evals/RESULTS.md).
 
-Latest run: **64/66 fields correct (97%)** across 11 (reply, part) pairs: part found, currency, lead time, validity date and per-piece price are all 11/11. Both misses are an MOQ that is only *implied* (a "1–99" tier, or price per reel with no stated minimum). See [evals/RESULTS.md](evals/RESULTS.md).
+## Tech
 
-## Run it
+Python, FastAPI, Gemini (google-genai), pdfplumber, pytest, plain HTML/JS front end, deployed on Render.
+
+## Run it locally
 
 ```
 pip install -r requirements.txt
@@ -43,11 +49,10 @@ Open http://localhost:8765, click **Load 10 sample replies**, then **Parse & com
 
 Tests (no API calls): `pytest -q`
 
-## Next steps
+## What I'd improve next
 
-- Read replies straight from a shared inbox and attach them to the open RFQ automatically
-- Use the RFQ to resolve implied MOQs (tier floors, reel sizes)
-- Live FX rates and landed cost (duty by HS code, freight, GST)
-- Learn which suppliers usually match a counter-offer, and suggest the follow-up order
+- Read replies straight from a shared inbox and attach them to the open RFQ.
+- Use the RFQ to fill in implied MOQs (tier floors, reel sizes), which caused both eval misses.
+- Use live exchange rates and add landed cost (duty, freight, GST).
 
-Built by Anagha Katla. Sample suppliers, people and prices are fictional.
+Sample suppliers, people and prices are fictional.
